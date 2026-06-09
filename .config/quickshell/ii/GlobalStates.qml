@@ -51,6 +51,10 @@ Singleton {
 
         onPressed: {
             root.superDown = true
+            // Re-arm the release trigger whenever Super is pressed down.
+            // The catchall interrupt fires on key-repeat while Super is held,
+            // so we re-arm here on the genuine Super press.
+            root.superReleaseMightTrigger = true
         }
         onReleased: {
             root.superDown = false

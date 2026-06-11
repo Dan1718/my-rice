@@ -8,8 +8,31 @@ hl.monitor({
 
 hl.gesture({
     fingers = 3,
-    direction = "swipe",
-    action = "move"
+    direction = "left",
+    action = function()
+        hl.dispatch(hl.dsp.focus({ workspace = "r-1" }))
+    end
+})
+hl.gesture({
+    fingers = 3,
+    direction = "right",
+    action = function()
+        hl.dispatch(hl.dsp.focus({ workspace = "r+1" }))
+    end
+})
+hl.gesture({
+    fingers = 3,
+    direction = "up",
+    action = function()
+        hl.exec_cmd("hyprctl --batch 'dispatch cyclenext;'")
+    end
+})
+hl.gesture({
+    fingers = 3,
+    direction = "down",
+    action = function()
+        hl.exec_cmd("hyprctl --batch 'dispatch cyclenext prev;'")
+    end
 })
 hl.gesture({
     fingers = 3,
@@ -25,7 +48,7 @@ hl.gesture({
     fingers = 4,
     direction = "up",
     action = function()
-        hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle"))
+        hl.dispatch(hl.dsp.workspace.toggle_special("special"))
     end
 })
 hl.gesture({

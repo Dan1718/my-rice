@@ -47,17 +47,6 @@ Item {
         }
         spacing: sidebarPadding
 
-        Toolbar {
-            Layout.alignment: Qt.AlignHCenter
-            enableShadow: false
-            ToolbarTabBar {
-                id: tabBar
-                Layout.alignment: Qt.AlignHCenter
-                tabButtonList: root.tabButtonList
-                currentIndex: swipeView.currentIndex
-            }
-        }
-
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -70,7 +59,7 @@ Item {
                 id: swipeView
                 anchors.fill: parent
                 spacing: 10
-                currentIndex: tabBar.currentIndex
+                currentIndex: 0
 
                 clip: true
                 layer.enabled: true
@@ -83,15 +72,15 @@ Item {
                 }
 
                 contentChildren: [
-                    ...((root.aiChatEnabled || (!root.translatorEnabled && !root.animeEnabled)) ? [aiChat.createObject()] : []),
+                    ...((root.aiChatEnabled || (!root.translatorEnabled && !root.animeEnabled)) ? [openCodeChat.createObject()] : []),
                     ...[]
                 ]
             }
         }
 
         Component {
-            id: aiChat
-            AiChat {}
+            id: openCodeChat
+            OpenCodeChat {}
         }
     }
 }

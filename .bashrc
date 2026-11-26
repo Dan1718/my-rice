@@ -42,7 +42,9 @@ unset __conda_setup
 # <<< conda initialize <<<
 
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
 export PATH="/home/dan/.cargo/bin:$PATH"
 
 # >>> mamba initialize >>>
@@ -69,3 +71,7 @@ export PATH=/home/dan/.opencode/bin:$PATH
 
 export EDITOR="nvim"
 export VISUAL="nvim"
+
+
+# Use zoxide for smarter cd navigation
+eval "$(zoxide init bash --cmd cd)"

@@ -42,3 +42,4 @@ end
 
 -- Shell overrides --
 require("hyprland.shellOverrides.main")
+pcall(require, "/home/dan/.config/hypr/openwhispr-binds.lua")

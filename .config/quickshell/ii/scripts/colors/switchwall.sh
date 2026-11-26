@@ -58,6 +58,8 @@ post_process() {
     handle_kde_material_you_colors &
     "$SCRIPT_DIR/code/material-code-set-color.sh" &
     "$XDG_CONFIG_HOME/hypr/custom/scripts/firefox-matugen.sh" &
+    "$XDG_CONFIG_HOME/zed/update-matugen-theme.py" &
+    "$SCRIPT_DIR/code/t3-matugen-theme.sh"
 }
 
 check_and_prompt_upscale() {

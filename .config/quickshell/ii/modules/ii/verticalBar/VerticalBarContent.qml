@@ -197,6 +197,10 @@ Item { // Bar content region
                 invertSide: Config?.options.bar.bottom
             }
 
+            Bar.WarpButton {
+                Layout.alignment: Qt.AlignHCenter
+            }
+
             RippleButton { // Right sidebar button
                 id: rightSidebarButton
 

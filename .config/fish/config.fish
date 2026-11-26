@@ -9,6 +9,11 @@ end
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
+# Make Firecrawl's key available to applications launched after fish starts.
+if set -q FIRECRAWL_API_KEY
+    dbus-update-activation-environment --systemd FIRECRAWL_API_KEY 2>/dev/null
+end
+
 if status is-interactive # Commands to run in interactive sessions can go here
 
     # No greeting
@@ -22,7 +27,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
 
     # Aliases
     alias pamcan pacman
-    alias ls 'eza --icons'
+    alias ls 'eza --icons=auto'
     alias clear "printf '\033[2J\033[3J\033[1;1H'"
     alias q 'qs -c ii'
     alias duh 'du -h --max-depth=1'

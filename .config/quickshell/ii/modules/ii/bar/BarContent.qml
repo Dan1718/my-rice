@@ -315,6 +315,8 @@ Item { // Bar content region
                 }
             }
 
+            WarpButton { Layout.alignment: Qt.AlignVCenter }
+
             SysTray {
                 visible: root.useShortenedForm === 0
                 Layout.fillWidth: false
